@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:3000
+
+### Get all tasks
+GET {{baseUrl}}/tasks
+
+### Get a specific task
+GET {{baseUrl}}/tasks/1
+
+### Get a task that doesn't exist (expect 404)
+GET {{baseUrl}}/tasks/999
+
+### Create a new task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Push project to GitHub"
+}
+
+### Create with missing title (expect 400)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{}
+
+### Update an entire task
+PUT {{baseUrl}}/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Learn Express.js deeply",
+  "completed": true
+}
+
+### Update part of a task
+PATCH {{baseUrl}}/tasks/2
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+### Delete a task
+DELETE {{baseUrl}}/tasks/1
